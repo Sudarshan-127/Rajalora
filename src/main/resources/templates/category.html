@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: pageHead(${current})}"></head>
+<body>
+<div th:replace="~{layout :: siteHeader}"></div>
+<main class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <span th:text="${current}">Sarees</span></nav>
+  <div class="cat-head">
+    <h1 th:text="${current}">Sarees</h1>
+    <p class="muted"><span id="count" th:text="${#lists.size(products)} + ' items'">0 items</span></p>
+  </div>
+
+  <p th:if="${#lists.isEmpty(products)}" class="empty box">
+    No products found here yet. Try another section, or ask us on WhatsApp.
+  </p>
+
+  <div class="cat-layout" th:unless="${#lists.isEmpty(products)}">
+    <details class="filters" id="filters">
+      <summary>Sort and filter</summary>
+      <label>Sort by
+        <select id="sort">
+          <option value="new">Newest first</option>
+          <option value="low">Price: low to high</option>
+          <option value="high">Price: high to low</option>
+        </select>
+      </label>
+      <label>Maximum price: <strong id="maxOut"></strong>
+        <input type="range" id="maxPrice" min="0" max="1000" value="1000">
+      </label>
+      <label class="check"><input type="checkbox" id="inStock"> In stock only</label>
+    </details>
+
+    <section>
+      <div class="grid" id="productGrid">
+        <th:block th:each="p, st : ${products}">
+          <th:block th:replace="~{layout :: card(${p}, ${st.index})}"></th:block>
+        </th:block>
+      </div>
+      <p id="noMatch" class="empty box" hidden>No products match these filters. Try a higher price.</p>
+    </section>
+  </div>
+</main>
+<div th:replace="~{layout :: siteFooter}"></div>
+</body>
+</html>

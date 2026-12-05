@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: pageHead('Add product')}"></head>
+<body class="admin-page">
+<header th:replace="~{layout :: adminBar}"></header>
+<main class="wrap narrow">
+  <h1>Add a product</h1>
+  <p class="error" th:if="${error}" th:text="${error}"></p>
+
+  <form th:action="@{/admin/products/analyze}" method="post" enctype="multipart/form-data" class="form panel" id="uploadForm">
+    <h2>Step 1: Choose photos</h2>
+    <p class="hint">Select 3 to 4 photos of the same item (front, back, close-up). JPG or PNG. Use daylight and a plain background.</p>
+    <input type="file" name="photos" accept="image/*" multiple required>
+    <p class="hint" th:if="${aiEnabled}">AI will read the photos and suggest the name, section, colour, fabric and description. You can change anything.</p>
+    <p class="hint" th:unless="${aiEnabled}">AI is switched off, so you will fill in the details yourself on the next page.</p>
+    <button type="submit" class="btn maroon" id="goBtn">Upload photos</button>
+    <a class="back" href="/admin">Cancel</a>
+  </form>
+</main>
+<script>
+  document.getElementById('uploadForm').addEventListener('submit', function () {
+    var b = document.getElementById('goBtn');
+    b.disabled = true; b.textContent = 'Uploading, please wait...';
+  });
+</script>
+</body>
+</html>

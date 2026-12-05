@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: pageHead('Admin login')}"></head>
+<body class="login-page">
+<main class="login-card">
+  <img th:src="@{/images/logo.png}" alt="" class="login-logo">
+  <h1>Admin login</h1>
+  <p class="error" th:if="${param.error}">Wrong username or password.</p>
+  <p class="notice" th:if="${param.logout}">You have been logged out.</p>
+  <form th:action="@{/login}" method="post" class="form">
+    <label>Username <input type="text" name="username" required autofocus autocomplete="username"></label>
+    <label>Password <input type="password" name="password" required autocomplete="current-password"></label>
+    <button type="submit" class="btn maroon">Log in</button>
+  </form>
+  <a class="back" href="/">Back to website</a>
+</main>
+</body>
+</html>

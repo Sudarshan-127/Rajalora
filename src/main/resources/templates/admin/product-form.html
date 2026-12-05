@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: pageHead('Product details')}"></head>
+<body class="admin-page">
+<header th:replace="~{layout :: adminBar}"></header>
+<main class="wrap narrow">
+  <h1 th:text="${product.id == null} ? 'Step 2: Check the details' : 'Edit product'">Product</h1>
+  <p class="notice" th:if="${aiMessage}" th:text="${aiMessage}"></p>
+  <p class="error" th:if="${error}" th:text="${error}"></p>
+
+  <form th:action="@{/admin/products/save}" method="post" enctype="multipart/form-data" class="form panel">
+    <input type="hidden" name="id" th:value="${product.id}">
+
+    <h2>Photos</h2>
+    <p class="hint">Ticked photos are kept. Untick to remove one. The first photo is the main photo. Maximum 4.</p>
+    <div class="photo-grid">
+      <label class="photo" th:each="u : ${product.imageUrls}">
+        <img th:src="${u}" alt="">
+        <span><input type="checkbox" name="imageUrls" th:value="${u}" checked> Keep</span>
+      </label>
+    </div>
+    <label>Add more photos (optional)
+      <input type="file" name="newPhotos" accept="image/*" multiple>
+    </label>
+
+    <h2>Details</h2>
+    <label>Product name <input type="text" name="name" th:value="${product.name}" required maxlength="120"></label>
+    <label>Section
+      <select name="category" required>
+        <option value="">Choose a section</option>
+        <option th:each="c : ${categories}" th:value="${c}" th:text="${c}" th:selected="${c == product.category}">Sarees</option>
+      </select>
+    </label>
+    <div class="two">
+      <label>Colour <input type="text" name="color" th:value="${product.color}" maxlength="60"></label>
+      <label>Fabric <input type="text" name="fabric" th:value="${product.fabric}" maxlength="60"></label>
+    </div>
+    <label>Sizes (optional) <input type="text" name="sizes" th:value="${product.sizes}" placeholder="S, M, L, XL or 5.5 m" maxlength="80"></label>
+    <div class="two">
+      <label>Price (₹)
+        <input type="number" name="price" min="0" step="1" required
+               th:value="${product.price > 0} ? ${#numbers.formatDecimal(product.price, 1, 0)} : ''">
+      </label>
+      <label>Stock (pieces) <input type="number" name="stock" min="0" step="1" required th:value="${product.stock}"></label>
+    </div>
+    <label>Description <textarea name="description" rows="4" maxlength="1000" th:text="${product.description}"></textarea></label>
+
+    <div class="actions">
+      <button type="submit" class="btn maroon">Save product</button>
+      <a class="back" href="/admin">Cancel</a>
+    </div>
+  </form>
+</main>
+</body>
+</html>

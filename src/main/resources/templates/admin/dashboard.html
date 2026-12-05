@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: pageHead('Admin')}"></head>
+<body class="admin-page">
+<header th:replace="~{layout :: adminBar}"></header>
+<main class="wrap">
+  <div class="admin-head">
+    <h1>Products</h1>
+    <a class="btn gold" href="/admin/products/new">Add new product</a>
+  </div>
+
+  <p class="notice" th:if="${msg}" th:text="${msg}"></p>
+  <p class="error" th:if="${error}" th:text="${error}"></p>
+
+  <div class="stats">
+    <div class="stat"><span class="num" th:text="${total}">0</span><span>Total products</span></div>
+    <div class="stat"><span class="num" th:text="${low}">0</span><span>Low stock (3 or less)</span></div>
+    <div class="stat"><span class="num" th:text="${soldOut}">0</span><span>Sold out</span></div>
+  </div>
+
+  <p th:if="${#lists.isEmpty(products)}" class="empty">No products yet. Press "Add new product" to upload your first one.</p>
+
+  <div class="table-wrap" th:unless="${#lists.isEmpty(products)}">
+    <table>
+      <thead><tr><th>Photo</th><th>Name</th><th>Section</th><th>Price</th><th>Stock</th><th>Actions</th></tr></thead>
+      <tbody>
+        <tr th:each="p : ${products}">
+          <td><img class="thumb" th:src="${p.firstImage}" alt=""></td>
+          <td th:text="${p.name}">Name</td>
+          <td th:text="${p.category}">Sarees</td>
+          <td th:text="'₹' + ${#numbers.formatDecimal(p.price, 1, 'COMMA', 0, 'POINT')}">₹0</td>
+          <td>
+            <span th:text="${p.stock}">0</span>
+            <span class="badge low" th:if="${p.stock > 0 and p.stock <= 3}">Low</span>
+            <span class="badge out" th:if="${p.stock == 0}">Sold out</span>
+          </td>
+          <td class="row-actions">
+            <a th:href="@{/product/{id}(id=${p.id})}" target="_blank">View</a>
+            <a th:href="@{/admin/products/{id}/edit(id=${p.id})}">Edit</a>
+            <form th:action="@{/admin/products/{id}/delete(id=${p.id})}" method="post"
+                  onsubmit="return confirm('Delete this product and its photos?');">
+              <button type="submit" class="link danger">Delete</button>
+            </form>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+</body>
+</html>

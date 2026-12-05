@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: pageHead('Home')}"></head>
+<body>
+<div th:replace="~{layout :: siteHeader}"></div>
+
+<section class="hero" aria-roledescription="carousel" aria-label="Featured">
+  <div class="slides">
+    <div class="slide active">
+      <div class="s-text">
+        <h1>Sarees, kids wear and home textiles</h1>
+        <p th:text="'Visit us at ' + ${shopAddress} + ', or choose online and order on WhatsApp.'">Visit us</p>
+        <div class="actions">
+          <a class="btn gold" href="/category/Sarees">Shop sarees</a>
+          <a class="btn ghost" th:href="'https://wa.me/' + ${whatsapp}" target="_blank" rel="noopener">Chat on WhatsApp</a>
+        </div>
+      </div>
+      <div class="s-img"><img class="s-logo" th:src="@{/images/logo.png}" alt=""></div>
+    </div>
+    <th:block th:each="p, st : ${latest}">
+      <div class="slide" th:if="${st.index < 3}">
+        <div class="s-text">
+          <span class="s-tag">New arrival</span>
+          <h2 th:text="${p.name}">Product</h2>
+          <p th:if="${!#strings.isEmpty(p.meta)}" th:text="${p.meta}">Red</p>
+          <p class="s-price" th:text="'₹' + ${#numbers.formatDecimal(p.price, 1, 'COMMA', 0, 'POINT')}">₹0</p>
+          <a class="btn gold" th:href="@{/product/{id}(id=${p.id})}">View details</a>
+        </div>
+        <div class="s-img"><img th:src="${p.firstImage}" alt=""></div>
+      </div>
+    </th:block>
+  </div>
+  <button class="car-btn prev" type="button" aria-label="Previous slide">&#8249;</button>
+  <button class="car-btn next" type="button" aria-label="Next slide">&#8250;</button>
+  <div class="dots"></div>
+</section>
+
+<main class="wrap home">
+  <section class="overlap-up">
+    <div class="cat-grid">
+      <a class="cat-card reveal" th:each="e, st : ${counts}" th:href="@{/category/{n}(n=${e.key})}" th:style="'--i:' + ${st.index}">
+        <h3 th:text="${e.key}">Sarees</h3>
+        <div class="img-wrap cat-img">
+          <img th:if="${catImages[e.key] != null}" th:src="${catImages[e.key]}" alt="" loading="lazy">
+          <span class="cat-fallback" th:unless="${catImages[e.key] != null}" th:text="${e.key.substring(0,1)}">S</span>
+        </div>
+        <span class="cat-link" th:text="${e.value} + (${e.value} == 1 ? ' item' : ' items') + ' - See all'">See all</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="trust reveal">
+    <div><svg viewBox="0 0 24 24"><path d="M4 4h16v12H9l-5 4z"/></svg><p><strong>Order in one tap</strong><span>Send the product to us on WhatsApp</span></p></div>
+    <div><svg viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9M4 9v11h16V9M9 20v-6h6v6"/></svg><p><strong>See it in person</strong><span th:text="${shopAddress}">Address</span></p></div>
+    <div><svg viewBox="0 0 24 24"><path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/></svg><p><strong>New arrivals</strong><span>Fresh designs added often</span></p></div>
+  </section>
+
+  <section>
+    <div class="sec-head reveal"><h2>New arrivals</h2></div>
+    <p th:if="${#lists.isEmpty(latest)}" class="empty">New products are coming soon.</p>
+    <div class="grid">
+      <th:block th:each="p, st : ${latest}">
+        <th:block th:replace="~{layout :: card(${p}, ${st.index})}"></th:block>
+      </th:block>
+    </div>
+  </section>
+
+  <section class="promo reveal">
+    <div>
+      <h2>Looking for something special?</h2>
+      <p>Tell us the occasion and your budget. We will show you the best choices.</p>
+    </div>
+    <a class="btn wa" th:href="'https://wa.me/' + ${whatsapp}" target="_blank" rel="noopener">Message us on WhatsApp</a>
+  </section>
+</main>
+<div th:replace="~{layout :: siteFooter}"></div>
+</body>
+</html>
